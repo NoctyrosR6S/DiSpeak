@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https: wss: http: ws:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiSpeak</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="servers">
+      <div class="brand">D<span>i</span></div>
+      <div class="server-icon selected">D</div>
+      <div class="server-icon add">+</div>
+      <div class="server-bottom">●</div>
+    </aside>
+    <aside class="sidebar">
+      <div class="workspace">DiSpeak <span>⌄</span></div>
+      <div class="section-label">SALONS VOCAUX</div>
+      <div class="voice-channel active"><span>🔊</span> Salon vocal</div>
+      <div class="section-label people-title">DANS LE SALON <span id="member-count">0</span></div>
+      <div id="member-list" class="member-list"><div class="empty-members">Personne pour le moment</div></div>
+      <div class="user-panel">
+        <div class="avatar" id="self-avatar">?</div>
+        <div class="user-info"><strong id="self-name">Non connecté</strong><small id="connection-state">Hors ligne</small></div>
+        <button id="settings-btn" class="icon-btn" title="Paramètres">⚙</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="hash">🔊</span><strong id="room-title">Salon vocal</strong></div><div class="top-status"><i></i><span id="top-state">Non connecté</span></div></header>
+      <section class="welcome" id="welcome">
+        <div class="hero-icon">♫</div>
+        <h1>On se retrouve en vocal.</h1>
+        <p>Crée un salon privé ou rejoins tes amis avec leur code.</p>
+        <div class="join-card">
+          <label for="username">TON PSEUDO</label><input id="username" maxlength="24" placeholder="Ex. Noctyros" value="">
+          <div class="actions"><button id="create-btn" class="primary">＋ Créer un salon</button><div class="join-input"><input id="room-code" maxlength="8" placeholder="CODE"><button id="join-btn">Rejoindre</button></div></div>
+          <div id="status" class="status">Configure l'adresse du serveur cloud dans src/config.js.</div>
+        </div>
+      </section>
+      <section id="call-view" class="call-view hidden">
+        <div class="call-heading"><div><h2>Salon vocal</h2><p>Tu es connecté avec tes amis.</p></div><div class="room-chip">CODE <strong id="display-code">-----</strong><button id="copy-code" title="Copier le code">▢</button></div></div>
+        <div id="participants" class="participants"></div>
+        <div id="screen-area" class="screen-area hidden"><div class="screen-placeholder">Partage d'écran en cours</div><video id="screen-preview" autoplay playsinline muted></video></div>
+        <div class="call-controls">
+          <button id="mic-btn" class="control"><span>🎙</span><small>Micro actif</small></button>
+          <button id="deafen-btn" class="control"><span>🎧</span><small>Son actif</small></button>
+          <button id="share-btn" class="control"><span>▣</span><small>Partager l'écran</small></button>
+          <button id="leave-btn" class="control danger"><span>☎</span><small>Quitter</small></button>
+        </div>
+      </section>
+      <div id="toast" class="toast"></div>
+    </main>
+  </div>
+  <div id="settings-modal" class="modal hidden"><div class="modal-card"><button id="close-settings" class="modal-close">×</button><h2>Paramètres audio</h2><label>Entrée microphone</label><select id="mic-select"></select><label>Sortie audio</label><select id="output-select"><option value="">Sortie par défaut de Windows</option></select><p>Le choix de sortie dépend de la prise en charge du navigateur Chromium et du périphérique.</p></div></div>
+  <div id="source-modal" class="modal hidden"><div class="modal-card"><button id="cancel-source" class="modal-close">×</button><h2>Partager ton écran</h2><p>Choisis un écran ou une fenêtre.</p><div id="source-list" class="source-list"></div></div></div>
+  <script src="config.js"></script>
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>
