@@ -1,0 +1,42 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.dispeak.desktop
+productName: DiSpeak
+files:
+  - filter:
+      - main.js
+      - preload.js
+      - src/**/*
+      - node_modules/**/*
+      - package.json
+      - assets/**/*
+win:
+  target:
+    - nsis
+  icon: build/icon.ico
+  artifactName: ${productName} Setup.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  perMachine: false
+  shortcutName: DiSpeak
+  runAfterFinish: false
+  deleteAppDataOnUninstall: false
+  installerLanguages:
+    - fr_FR
+  language: '1036'
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  include: build/installer.nsh
+  installerSidebar: build/installer-sidebar.bmp
+  installerHeader: build/installer-header.bmp
+  uninstallerSidebar: build/installer-sidebar.bmp
+  displayLanguageSelector: false
+  allowElevation: true
+publish:
+  - provider: generic
+    url: https://dispeak.onrender.com/updates/
+electronVersion: 40.10.6
