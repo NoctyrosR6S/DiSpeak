@@ -1,0 +1,18 @@
+{
+  "name": "dispeak",
+  "version": "2.0.0",
+  "description": "DiSpeak - salons vocaux",
+  "main": "main.js",
+  "author": "DiSpeak",
+  "license": "MIT",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis" },
+  "dependencies": { "socket.io-client": "^4.8.4" },
+  "devDependencies": { "electron": "^40.10.6", "electron-builder": "^26.18.0" },
+  "build": {
+    "appId": "com.dispeak.desktop", "productName": "DiSpeak", "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "src/**/*", "node_modules/**/*", "package.json"],
+    "win": { "target": ["nsis"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  },
+  "engines": { "node": ">=26.15.0" }
+}

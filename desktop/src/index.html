@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https: wss:; media-src 'self' blob: data:;">
+  <title>DiSpeak</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><div class="brand"><div class="brand-mark">D</div><span>DiSpeak</span></div><div class="top-right"><span class="status-dot"></span><span id="top-state">Non connecté</span></div></header>
+
+    <main id="auth-view" class="auth-layout">
+      <section class="intro"><div class="eyebrow">TON ESPACE VOCAL</div><h1>Reste connecté<br><span>à ton équipe.</span></h1><p>Crée un salon, invite tes amis et discutez simplement pendant vos parties.</p><div class="feature-list"><div><b>◉</b> Audio en temps réel</div><div><b>⌁</b> Partage d'écran</div><div><b>✦</b> Salons privés par code</div></div></section>
+      <section class="auth-card">
+        <div class="auth-tabs"><button id="login-tab" class="tab active">Connexion</button><button id="register-tab" class="tab">Créer un compte</button></div>
+        <form id="login-form" class="auth-form">
+          <h2>Bon retour !</h2><p class="muted">Connecte-toi à ton compte DiSpeak.</p>
+          <label>Adresse e-mail<input id="login-email" type="email" autocomplete="email" placeholder="nom@exemple.fr" required></label>
+          <label>Mot de passe<input id="login-password" type="password" autocomplete="current-password" placeholder="Ton mot de passe" required></label>
+          <button class="primary wide" type="submit">Se connecter <span>→</span></button>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <h2>Créer ton compte</h2><p class="muted">Quelques informations et tu es prêt.</p>
+          <div class="avatar-upload"><div id="avatar-preview" class="avatar large">?</div><div><label class="upload-label" for="avatar-file">Ajouter une photo <span>(facultatif)</span></label><input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" id="remove-avatar" class="text-button">Retirer la photo</button></div></div>
+          <label>Pseudo<input id="register-username" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Ton pseudo" required></label>
+          <label>Adresse e-mail<input id="register-email" type="email" autocomplete="email" placeholder="nom@exemple.fr" required></label>
+          <label>Mot de passe<input id="register-password" type="password" minlength="8" autocomplete="new-password" placeholder="8 caractères minimum" required></label>
+          <button class="primary wide" type="submit">Créer mon compte <span>→</span></button>
+        </form>
+        <div id="auth-message" class="message" role="status"></div>
+      </section>
+    </main>
+
+    <main id="home-view" class="home-layout hidden">
+      <section class="welcome-head"><div><div class="eyebrow">ESPACE PERSONNEL</div><h1>Salut, <span id="welcome-name">joueur</span> 👋</h1><p class="muted">Prêt à retrouver ton équipe ?</p></div><div class="profile"><div id="profile-avatar" class="avatar">?</div><div><strong id="profile-name">Pseudo</strong><small id="profile-email">email</small></div><button id="logout-btn" class="text-button">Déconnexion</button></div></section>
+      <section class="room-grid">
+        <article class="room-card create-card"><div class="card-icon purple">＋</div><h2>Créer un salon</h2><p>Crée ton propre salon vocal et invite tes amis avec un code.</p><button id="create-btn" class="primary">Créer un salon <span>→</span></button></article>
+        <article class="room-card join-card"><div class="card-icon blue">⌁</div><h2>Rejoindre un salon</h2><p>Tu as reçu un code ? Entre-le ici pour rejoindre tes amis.</p><div class="join-row"><input id="room-code" type="text" maxlength="6" placeholder="EX : A8K2PX" autocomplete="off"><button id="join-btn" class="secondary">Rejoindre</button></div></article>
+      </section>
+      <div id="home-status" class="message"></div>
+      <div class="home-footer"><span>DiSpeak · Vocal simple, équipe soudée.</span><button id="settings-btn" class="text-button">Paramètres audio</button></div>
+    </main>
+
+    <main id="call-view" class="call-layout hidden">
+      <section class="call-main"><div class="call-heading"><div><div class="eyebrow">SALON VOCAL</div><h1 id="room-title">Ton salon</h1></div><div class="room-code"><small>CODE DU SALON</small><strong id="display-code">------</strong><button id="copy-code" class="secondary small">Copier</button></div></div>
+        <div id="screen-area" class="screen-area hidden"><video id="screen-preview" autoplay muted playsinline></video></div>
+        <div class="call-center"><div class="sound-wave"><i></i><i></i><i></i><i></i><i></i></div><h2>Tu es en vocal</h2><p>Invite tes amis en leur partageant le code du salon.</p><div id="participants" class="participants"></div></div>
+        <div class="controls"><button id="mic-btn" class="control"><b>🎙</b><small>Micro actif</small></button><button id="deafen-btn" class="control"><b>耳</b><small>Son actif</small></button><button id="share-btn" class="control"><b>▧</b><small>Partager l'écran</small></button><button id="leave-btn" class="control danger"><b>↗</b><small>Quitter</small></button></div>
+      </section>
+      <aside class="members-panel"><div class="panel-title">Participants <span id="member-count">0</span></div><div id="member-list" class="member-list"></div><div class="you-card"><div id="self-avatar" class="avatar">?</div><div><strong id="self-name">Toi</strong><small id="connection-state">En vocal</small></div><button id="call-settings-btn" class="icon-button" title="Paramètres audio">⚙</button></div></aside>
+    </main>
+  </div>
+
+  <div id="settings-modal" class="modal hidden"><div class="modal-card"><button id="close-settings" class="modal-close">×</button><h2>Paramètres audio</h2><label>Microphone<select id="mic-select"></select></label><label>Sortie audio<select id="output-select"><option value="">Sortie par défaut de Windows</option></select></label></div></div>
+  <div id="source-modal" class="modal hidden"><div class="modal-card"><button id="cancel-source" class="modal-close">×</button><h2>Partager ton écran</h2><p class="muted">Choisis une fenêtre ou un écran.</p><div id="source-list" class="source-list"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="config.js"></script><script type="module" src="renderer.js"></script>
+</body></html>
